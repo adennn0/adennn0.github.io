@@ -1,11 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Eren Serdar · Backend &amp; AI Engineer</title>
   <meta name="description" content="Eren Serdar is a computer engineer in Ankara focused on backend development and applied AI." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍💻</text></svg>" />
+  <script>
+    /* Pick the language before first paint: saved choice, else browser language */
+    (function () {
+      var lang = 'en';
+      try {
+        var saved = localStorage.getItem('lang');
+        if (saved === 'tr' || saved === 'en') lang = saved;
+        else if ((navigator.language || '').toLowerCase().indexOf('tr') === 0) lang = 'tr';
+      } catch (e) {
+        if ((navigator.language || '').toLowerCase().indexOf('tr') === 0) lang = 'tr';
+      }
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.setAttribute('lang', lang);
+    })();
+  </script>
   <style>
     :root {
       --bg: #0d1117; --surface: #161b22; --border: #30363d;
@@ -19,6 +34,9 @@
         color-scheme: light;
       }
     }
+    html[data-lang="en"] .tr { display: none; }
+    html[data-lang="tr"] .en { display: none; }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
@@ -37,8 +55,18 @@
     }
     .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
     .nav .brand { font-weight: 600; color: var(--text); }
-    .nav nav a { margin-left: 18px; color: var(--muted); font-size: 14px; }
+    .nav .right { display: flex; align-items: center; gap: 6px; }
+    .nav nav a { margin-right: 18px; color: var(--muted); font-size: 14px; }
     .nav nav a:hover { color: var(--text); text-decoration: none; }
+
+    .lang { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .lang button {
+      font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      padding: 7px 10px; border: 0; background: transparent; color: var(--muted); cursor: pointer;
+    }
+    .lang button:hover { color: var(--text); }
+    html[data-lang="en"] .lang button[data-set="en"],
+    html[data-lang="tr"] .lang button[data-set="tr"] { background: var(--accent); color: #fff; }
 
     .hero { padding: 88px 0 56px; }
     .eyebrow {
@@ -83,10 +111,14 @@
     .card h3 { margin: 0 0 6px; font-size: 17px; }
     .card p { margin: 0 0 8px; color: var(--text); font-size: 15px; }
 
-    .skills { display: grid; grid-template-columns: 170px 1fr; gap: 10px 16px; font-size: 15px; }
+    .skills { display: grid; grid-template-columns: 170px 1fr; gap: 10px 16px; font-size: 15px; margin: 0; }
     .skills dt { color: var(--muted); }
     .skills dd { margin: 0; }
-    @media (max-width: 560px) { .skills { grid-template-columns: 1fr; gap: 2px; } .skills dd { margin-bottom: 12px; } .nav nav a { margin-left: 12px; } }
+    @media (max-width: 640px) {
+      .nav nav { display: none; }
+      .skills { grid-template-columns: 1fr; gap: 2px; }
+      .skills dd { margin-bottom: 12px; }
+    }
 
     footer { padding: 32px 0 56px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
     @media (prefers-reduced-motion: reduce) {
@@ -99,130 +131,164 @@
   <header class="nav">
     <div class="wrap">
       <a class="brand" href="#top">Eren Serdar</a>
-      <nav>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </nav>
+      <div class="right">
+        <nav>
+          <a href="#experience"><span class="en">Experience</span><span class="tr">Deneyim</span></a>
+          <a href="#projects"><span class="en">Projects</span><span class="tr">Projeler</span></a>
+          <a href="#skills"><span class="en">Skills</span><span class="tr">Beceriler</span></a>
+          <a href="#contact"><span class="en">Contact</span><span class="tr">İletişim</span></a>
+        </nav>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-set="tr" aria-label="Türkçe">TR</button>
+          <button type="button" data-set="en" aria-label="English">EN</button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main id="top" class="wrap">
     <section class="hero" style="border-top:0">
       <span class="eyebrow mono" aria-label="Hello in binary">01001000 01100101 01101100 01101100 01101111</span>
-      <h1>Hi, I'm Eren.</h1>
-      <p class="role">Computer Engineer · Backend &amp; AI</p>
+      <h1><span class="en">Hi, I'm Eren.</span><span class="tr">Merhaba, ben Eren.</span></h1>
+      <p class="role">
+        <span class="en">Computer Engineer · Backend &amp; AI</span>
+        <span class="tr">Bilgisayar Mühendisi · Backend ve Yapay Zeka</span>
+      </p>
       <p class="lead">
-        I'm a computer engineer based in Ankara. I've interned at four companies, building
-        REST APIs, data pipelines and authentication systems, and I work on applied AI such as
-        voice-driven assistants and machine learning on real search data.
+        <span class="en">I'm a computer engineer based in Ankara. I've interned at four companies, building REST APIs, data pipelines and authentication systems, and I work on applied AI such as voice-driven assistants and machine learning on real search data.</span>
+        <span class="tr">Ankara'da yaşayan bir bilgisayar mühendisiyim. Dört farklı şirkette staj yaptım; REST API'ler, veri aktarım akışları ve kimlik doğrulama sistemleri geliştirdim. Sesle çalışan asistanlar ve gerçek arama verisi üzerinde makine öğrenmesi gibi uygulamalı yapay zeka alanlarında çalışıyorum.</span>
       </p>
       <div class="btns">
-        <a class="btn primary" href="mailto:eren.serdar.dev@gmail.com">Get in touch</a>
+        <a class="btn primary" href="mailto:eren.serdar.dev@gmail.com"><span class="en">Get in touch</span><span class="tr">İletişime geç</span></a>
         <a class="btn" href="https://github.com/adennn0">GitHub</a>
         <a class="btn" href="https://linkedin.com/in/eren-serdar">LinkedIn</a>
       </div>
     </section>
 
     <section id="experience">
-      <h2><span class="mono">01</span>Experience</h2>
+      <h2><span class="mono">01</span><span class="en">Experience</span><span class="tr">Deneyim</span></h2>
 
       <div class="item">
-        <div class="item-head"><h3>Machine Learning Engineering Intern</h3><span class="when mono">Jul 2026 – Sep 2026</span></div>
+        <div class="item-head">
+          <h3><span class="en">Machine Learning Engineering Intern</span><span class="tr">Makine Öğrenmesi Mühendisliği Stajyeri</span></h3>
+          <span class="when mono"><span class="en">Jul 2026 – Sep 2026</span><span class="tr">Tem 2026 – Eyl 2026</span></span>
+        </div>
         <div class="org">FlyRank AI</div>
         <ul>
-          <li>Worked with anonymized real search data: problem definition, data preparation and feature extraction.</li>
-          <li>Built a data contract and checked for feature leakage in Python on Jupyter/Colab; created a rule-based baseline score and evaluated model results with validation checks.</li>
-          <li>Explored intent and opportunity modeling with embeddings and clustering.</li>
+          <li><span class="en">Worked with anonymized real search data: problem definition, data preparation and feature extraction.</span><span class="tr">Anonimleştirilmiş gerçek arama verisiyle problem tanımı, veri hazırlama ve feature çıkarma çalışmaları yaptım.</span></li>
+          <li><span class="en">Built a data contract and checked for feature leakage in Python on Jupyter/Colab; created a rule-based baseline score and evaluated model results with validation checks.</span><span class="tr">Python ve Jupyter/Colab ile veri sözleşmesi (data contract) ve feature leakage kontrolü yaptım; kural tabanlı bir baseline skor oluşturdum ve model sonuçlarını validasyon denetimiyle değerlendirdim.</span></li>
+          <li><span class="en">Explored intent and opportunity modeling with embeddings and clustering.</span><span class="tr">Embedding ve kümeleme ile niyet/fırsat modelleme çalışmaları yaptım.</span></li>
         </ul>
         <div class="tags"><span class="tag">Python</span><span class="tag">Feature engineering</span><span class="tag">Embeddings</span><span class="tag">Clustering</span></div>
       </div>
 
       <div class="item">
-        <div class="item-head"><h3>Backend Developer Intern</h3><span class="when mono">Aug 2025 – Feb 2026</span></div>
+        <div class="item-head">
+          <h3><span class="en">Backend Developer Intern</span><span class="tr">Backend Developer Stajyeri</span></h3>
+          <span class="when mono"><span class="en">Aug 2025 – Feb 2026</span><span class="tr">Ağu 2025 – Şub 2026</span></span>
+        </div>
         <div class="org">EduKare</div>
         <ul>
-          <li>Backend development on a K-12 school management platform used in 2 schools by 300+ users; built 20+ modules.</li>
-          <li>Wrote REST APIs and business logic with .NET Framework 4.8, Entity Framework 6 and LINQ on SQL Server.</li>
-          <li>Built ETL/migration flows and batch processes with validation, logging and error handling; contributed Blazor + Fluent UI pages on Azure.</li>
+          <li><span class="en">Backend development on a K-12 school management platform used in 2 schools by 300+ users; built 20+ modules.</span><span class="tr">2 okulda aktif kullanılan, 300'den fazla kullanıcılı K-12 okul yönetim platformunun backend geliştirmesinde görev aldım; 20'den fazla modül geliştirdim.</span></li>
+          <li><span class="en">Wrote REST APIs and business logic with .NET Framework 4.8, Entity Framework 6 and LINQ on SQL Server.</span><span class="tr">SQL Server üzerinde .NET Framework 4.8, Entity Framework 6 ve LINQ ile REST API'ler ve iş mantığı yazdım.</span></li>
+          <li><span class="en">Built ETL/migration flows and batch processes with validation, logging and error handling; contributed Blazor + Fluent UI pages on Azure.</span><span class="tr">Doğrulama, loglama ve hata yönetimi içeren ETL/migration akışları ve toplu işlem süreçleri geliştirdim; Azure üzerinde Blazor ve Fluent UI sayfalarına katkı verdim.</span></li>
         </ul>
         <div class="tags"><span class="tag">C#</span><span class="tag">.NET</span><span class="tag">Entity Framework</span><span class="tag">SQL Server</span><span class="tag">Azure</span><span class="tag">ETL</span></div>
       </div>
 
       <div class="item">
-        <div class="item-head"><h3>IT Support Staff (Part-time)</h3><span class="when mono">Sep 2025 – Jun 2026</span></div>
-        <div class="org">TED University</div>
+        <div class="item-head">
+          <h3><span class="en">IT Support Staff (Part-time)</span><span class="tr">Bilgi İşlem Destek Personeli (Yarı Zamanlı)</span></h3>
+          <span class="when mono"><span class="en">Sep 2025 – Jun 2026</span><span class="tr">Eyl 2025 – Haz 2026</span></span>
+        </div>
+        <div class="org"><span class="en">TED University</span><span class="tr">TED Üniversitesi</span></div>
         <ul>
-          <li>Supported day-to-day operation of the computer labs: maintenance, pre-exam checks, hardware and network troubleshooting.</li>
-          <li>Deployed Windows images, configured BIOS/UEFI and domain joins, and installed academic software with PowerShell and pip.</li>
+          <li><span class="en">Supported day-to-day operation of the computer labs: maintenance, pre-exam checks, hardware and network troubleshooting.</span><span class="tr">Üniversite bilgisayar laboratuvarlarının günlük işleyişini destekledim: periyodik bakım, sınav öncesi hazırlık kontrolleri, donanım ve ağ sorunu teşhisi.</span></li>
+          <li><span class="en">Deployed Windows images, configured BIOS/UEFI and domain joins, and installed academic software with PowerShell and pip.</span><span class="tr">Standart Windows imajlarını dağıttım, BIOS/UEFI ve domain bağlantısını yapılandırdım; akademik yazılımları PowerShell ve pip ile kurup doğruladım.</span></li>
         </ul>
         <div class="tags"><span class="tag">Windows</span><span class="tag">Active Directory</span><span class="tag">PowerShell</span></div>
       </div>
 
       <div class="item">
-        <div class="item-head"><h3>Software Engineer Intern</h3><span class="when mono">Jun 2025 – Jul 2025</span></div>
+        <div class="item-head">
+          <h3><span class="en">Software Engineer Intern</span><span class="tr">Yazılım Mühendisi Stajyeri</span></h3>
+          <span class="when mono"><span class="en">Jun 2025 – Jul 2025</span><span class="tr">Haz 2025 – Tem 2025</span></span>
+        </div>
         <div class="org">VBT Yazılım A.Ş.</div>
         <ul>
-          <li>Helped build an authentication app with ASP.NET Core, JWT and password hashing; contributed to the React front end and deployed on Azure.</li>
+          <li><span class="en">Helped build an authentication app with ASP.NET Core, JWT and password hashing; contributed to the React front end and deployed on Azure.</span><span class="tr">Ekip içinde ASP.NET Core ile JWT tabanlı kimlik doğrulama ve parola hashleme içeren bir uygulamanın geliştirilmesinde görev aldım; React ile arayüze katkı verdim ve uygulamayı Azure'da yayına aldık.</span></li>
         </ul>
         <div class="tags"><span class="tag">ASP.NET Core</span><span class="tag">JWT</span><span class="tag">PostgreSQL</span><span class="tag">React</span></div>
       </div>
 
       <div class="item">
-        <div class="item-head"><h3>Software Engineer Intern</h3><span class="when mono">Jun 2024 – Aug 2024</span></div>
+        <div class="item-head">
+          <h3><span class="en">Software Engineer Intern</span><span class="tr">Yazılım Mühendisi Stajyeri</span></h3>
+          <span class="when mono"><span class="en">Jun 2024 – Aug 2024</span><span class="tr">Haz 2024 – Ağu 2024</span></span>
+        </div>
         <div class="org">DOSOFT Bilişim Teknolojileri</div>
         <ul>
-          <li>Built and maintained, as a team, an ASP.NET Core MVC sales and stock tracking app; worked with PostgreSQL, third-party APIs and IdentityServer.</li>
+          <li><span class="en">Built and maintained, as a team, an ASP.NET Core MVC sales and stock tracking app; worked with PostgreSQL, third-party APIs and IdentityServer.</span><span class="tr">Ekip olarak, satıcıların ürün ve stoklarını görüntüleyip sevkiyat yapabildiği ASP.NET Core MVC tabanlı bir satış ve stok takip uygulaması geliştirdim ve bakımını yaptım; PostgreSQL, üçüncü taraf API entegrasyonları ve IdentityServer ile çalıştım.</span></li>
         </ul>
         <div class="tags"><span class="tag">ASP.NET Core MVC</span><span class="tag">PostgreSQL</span><span class="tag">IdentityServer</span></div>
       </div>
     </section>
 
     <section id="projects">
-      <h2><span class="mono">02</span>Projects</h2>
+      <h2><span class="mono">02</span><span class="en">Projects</span><span class="tr">Projeler</span></h2>
       <div class="cards">
         <div class="card">
           <h3>Chef Bono</h3>
-          <p>A voice- and camera-enabled AI recipe assistant built on Google Gemini (graduation project, team). I built the Whisper speech-to-text part, the Flask-SocketIO audio pipeline, Piper TTS integration and the routing that turns voice commands into recipe search, Q&amp;A and step-by-step guidance.</p>
+          <p>
+            <span class="en">A voice- and camera-enabled AI recipe assistant built on Google Gemini (graduation project, team). I built the Whisper speech-to-text part, the Flask-SocketIO audio pipeline, Piper TTS integration and the routing that turns voice commands into recipe search, Q&amp;A and step-by-step guidance.</span>
+            <span class="tr">Google Gemini tabanlı, sesli ve kamera destekli bir yapay zeka tarif asistanı (bitirme projesi, ekip). Whisper ile konuşma tanıma bileşenini, Flask-SocketIO ses hattını, Piper TTS entegrasyonunu ve sesli komutları tarif araması, soru-cevap ve adım adım rehberliğe bağlayan yönlendirme yapısını geliştirdim.</span>
+          </p>
           <div class="tags"><span class="tag">Python</span><span class="tag">Gemini</span><span class="tag">Whisper</span><span class="tag">Piper TTS</span><span class="tag">OpenCV</span></div>
         </div>
         <div class="card">
           <h3><a href="https://ticulture.eu">Ticulture.eu</a></h3>
-          <p>Trilingual (TR/EN/IT) website for the Turkish-Italian Association with news and blog, projects and committees, an admin panel, image uploads and authentication.</p>
+          <p>
+            <span class="en">Trilingual (TR/EN/IT) website for the Turkish-Italian Association with news and blog, projects and committees, an admin panel, image uploads and authentication.</span>
+            <span class="tr">Türk-İtalyan Derneği için haber ve blog, proje ve komite bölümleri, admin paneli, görsel yükleme ve kimlik doğrulaması olan üç dilli (TR/EN/IT) web sitesi.</span>
+          </p>
           <div class="tags"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">NextAuth</span><span class="tag">SQLite</span></div>
         </div>
       </div>
     </section>
 
     <section id="skills">
-      <h2><span class="mono">03</span>Skills</h2>
+      <h2><span class="mono">03</span><span class="en">Skills</span><span class="tr">Beceriler</span></h2>
       <dl class="skills">
-        <dt>Languages</dt><dd>C#, Python, Java, SQL, JavaScript</dd>
+        <dt><span class="en">Languages</span><span class="tr">Programlama Dilleri</span></dt><dd>C#, Python, Java, SQL, JavaScript</dd>
         <dt>Backend</dt><dd>.NET, ASP.NET Core MVC, Entity Framework, LINQ, REST API, JWT, IdentityServer, NextAuth, Flask</dd>
-        <dt>Data &amp; Cloud</dt><dd>SQL Server, PostgreSQL, SQLite, Microsoft Azure</dd>
+        <dt><span class="en">Data &amp; Cloud</span><span class="tr">Veri ve Bulut</span></dt><dd>SQL Server, PostgreSQL, SQLite, Microsoft Azure</dd>
         <dt>Frontend</dt><dd>React, Next.js, Blazor, Fluent UI, HTML, CSS</dd>
-        <dt>AI &amp; Data</dt><dd>Gemini API, Whisper, Piper TTS, OpenCV, embeddings, clustering, feature engineering, ETL</dd>
-        <dt>Systems</dt><dd>Windows, Active Directory, PowerShell, BIOS/UEFI, image deployment</dd>
-        <dt>Languages (human)</dt><dd>Turkish (native), English (advanced)</dd>
+        <dt><span class="en">AI &amp; Data</span><span class="tr">Yapay Zeka ve Veri</span></dt><dd>Gemini API, Whisper, Piper TTS, OpenCV, embeddings, clustering, feature engineering, ETL</dd>
+        <dt><span class="en">Systems</span><span class="tr">Sistem ve Altyapı</span></dt><dd>Windows, Active Directory, PowerShell, BIOS/UEFI</dd>
+        <dt><span class="en">Spoken languages</span><span class="tr">Diller</span></dt>
+        <dd><span class="en">Turkish (native), English (advanced)</span><span class="tr">Türkçe (ana dil), İngilizce (ileri düzey)</span></dd>
       </dl>
     </section>
 
     <section id="education">
-      <h2><span class="mono">04</span>Education &amp; Community</h2>
+      <h2><span class="mono">04</span><span class="en">Education &amp; Community</span><span class="tr">Eğitim ve Topluluklar</span></h2>
       <div class="item">
-        <div class="item-head"><h3>B.Sc. Computer Engineering</h3><span class="when mono">2022 – 2026</span></div>
-        <div class="org">TED University</div>
-        <ul><li>100% English-medium program, 50% scholarship.</li></ul>
+        <div class="item-head">
+          <h3><span class="en">B.Sc. Computer Engineering</span><span class="tr">Bilgisayar Mühendisliği, Lisans</span></h3>
+          <span class="when mono">2022 – 2026</span>
+        </div>
+        <div class="org"><span class="en">TED University</span><span class="tr">TED Üniversitesi</span></div>
+        <ul><li><span class="en">100% English-medium program, 50% scholarship.</span><span class="tr">Eğitim dili %100 İngilizce, %50 burslu.</span></li></ul>
       </div>
       <p style="margin:0;color:var(--muted);font-size:15px">
-        IEEE TEDU Student Branch (2022 – 2026) · GDG on Campus TEDU (2024 – 2026) · TED University Rugby Team (2022 – 2025)
+        <span class="en">IEEE TEDU Student Branch (2022 – 2026) · GDG on Campus TEDU (2024 – 2026) · TED University Rugby Team (2022 – 2025)</span>
+        <span class="tr">IEEE TEDU Öğrenci Kolu (2022 – 2026) · GDG on Campus TEDU (2024 – 2026) · TED Üniversitesi Rugby Takımı (2022 – 2025)</span>
       </p>
     </section>
 
     <section id="contact">
-      <h2><span class="mono">05</span>Contact</h2>
-      <p style="margin:0 0 14px">Feel free to reach out. Email is the easiest way to get hold of me.</p>
+      <h2><span class="mono">05</span><span class="en">Contact</span><span class="tr">İletişim</span></h2>
+      <p style="margin:0 0 14px"><span class="en">Feel free to reach out. Email is the easiest way to get hold of me.</span><span class="tr">Bana ulaşabilirsin. En kolay yol e-posta.</span></p>
       <div class="btns">
         <a class="btn primary" href="mailto:eren.serdar.dev@gmail.com">eren.serdar.dev@gmail.com</a>
         <a class="btn" href="https://linkedin.com/in/eren-serdar">LinkedIn</a>
@@ -232,8 +298,33 @@
   </main>
 
   <footer>
-    <div class="wrap">© <span id="y">2026</span> Eren Serdar · Ankara, Türkiye</div>
+    <div class="wrap">© <span id="y">2026</span> Eren Serdar · Ankara, <span class="en">Türkiye</span><span class="tr">Türkiye</span></div>
   </footer>
-  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var titles = {
+        en: 'Eren Serdar · Backend & AI Engineer',
+        tr: 'Eren Serdar · Backend ve Yapay Zeka Mühendisi'
+      };
+      function setLang(lang) {
+        root.setAttribute('data-lang', lang);
+        root.setAttribute('lang', lang);
+        document.title = titles[lang];
+        var btns = document.querySelectorAll('.lang button');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-set') === lang ? 'true' : 'false');
+        }
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+      }
+      var btns = document.querySelectorAll('.lang button');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener('click', function () { setLang(this.getAttribute('data-set')); });
+      }
+      setLang(root.getAttribute('data-lang') || 'en');
+      document.getElementById('y').textContent = new Date().getFullYear();
+    })();
+  </script>
 </body>
 </html>
